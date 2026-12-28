@@ -1,0 +1,10 @@
+bin/
+obj/
+.idea/
+.vs/
+*.user
+*.db*
+*.log
+.avalonia-build-tasks/
+.env
+.vscode/

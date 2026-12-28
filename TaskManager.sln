@@ -1,0 +1,59 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.13.12514.329 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Domain", "TaskManager.Domain\TaskManager.Domain.csproj", "{57826169-86B8-4102-A8AC-D53662D29FF3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Infrastructure", "TaskManager.Infrastructure\TaskManager.Infrastructure.csproj", "{E39A58B2-6F9C-4C66-8EEA-44A330383DF1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Desktop", "TaskManager.Desktop\TaskManager.Desktop.csproj", "{F00FDCE5-35C8-40CE-BF42-1E5779243969}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TaskManager.Tests", "TaskManager.Tests\TaskManager.Tests.csproj", "{E078D9E6-7623-40CB-832E-CD1B43FAE3A1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Configuration", "Configuration", "{ACF760E8-8A4F-4825-B11E-59D01495524B}"
+	ProjectSection(SolutionItems) = preProject
+		Configuration\appsettings.Development.json = Configuration\appsettings.Development.json
+		Configuration\appsettings.PreProduction.json = Configuration\appsettings.PreProduction.json
+		Configuration\appsettings.Production.json = Configuration\appsettings.Production.json
+		Configuration\appsettings.Testing.json = Configuration\appsettings.Testing.json
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{FA409CC4-D891-4C1A-AFB0-5084DDA34450}"
+	ProjectSection(SolutionItems) = preProject
+		Screenshots\EmptyTitle.png = Screenshots\EmptyTitle.png
+		Screenshots\FillTasks.png = Screenshots\FillTasks.png
+		Screenshots\MainWindow.png = Screenshots\MainWindow.png
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{57826169-86B8-4102-A8AC-D53662D29FF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57826169-86B8-4102-A8AC-D53662D29FF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57826169-86B8-4102-A8AC-D53662D29FF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57826169-86B8-4102-A8AC-D53662D29FF3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E39A58B2-6F9C-4C66-8EEA-44A330383DF1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E39A58B2-6F9C-4C66-8EEA-44A330383DF1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E39A58B2-6F9C-4C66-8EEA-44A330383DF1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E39A58B2-6F9C-4C66-8EEA-44A330383DF1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F00FDCE5-35C8-40CE-BF42-1E5779243969}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F00FDCE5-35C8-40CE-BF42-1E5779243969}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F00FDCE5-35C8-40CE-BF42-1E5779243969}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F00FDCE5-35C8-40CE-BF42-1E5779243969}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E078D9E6-7623-40CB-832E-CD1B43FAE3A1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E078D9E6-7623-40CB-832E-CD1B43FAE3A1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E078D9E6-7623-40CB-832E-CD1B43FAE3A1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E078D9E6-7623-40CB-832E-CD1B43FAE3A1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DC08FA57-CB60-47A3-8D22-437746FA412B}
+	EndGlobalSection
+EndGlobal

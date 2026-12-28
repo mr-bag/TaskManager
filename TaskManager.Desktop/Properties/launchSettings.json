@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Development": {
+      "commandName": "Project",
+      "commandLineArgs": "--environment Development"
+    },
+    "Testing": {
+      "commandName": "Project",
+      "commandLineArgs": "--environment Testing"
+    },
+    "PreProduction": {
+      "commandName": "Project",
+      "commandLineArgs": "--environment PreProduction"
+    },
+    "Production": {
+      "commandName": "Project",
+      "commandLineArgs": "--environment Production"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TaskManager.Desktop.ViewModels"
+        xmlns:models="using:TaskManager.Desktop.Models"
+        x:Class="TaskManager.Desktop.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:Name="Main"
+        Title="Мои задачи"
+        Width="830"
+        Height="580"
+        MinWidth="490"
+        MinHeight="360"
+        WindowStartupLocation="CenterScreen"
+        ExtendClientAreaToDecorationsHint="{OnPlatform Windows=True}">
+
+  <Window.KeyBindings>
+    <KeyBinding Gesture="Escape" Command="{Binding DismissTitleErrorCommand}" />
+  </Window.KeyBindings>
+
+  <Window.Styles>
+    <Style Selector="TextBlock.completed">
+      <Setter Property="TextDecorations" Value="Strikethrough" />
+      <Setter Property="Opacity" Value="0.65" />
+    </Style>
+  </Window.Styles>
+
+  <Grid Margin="20,38,20,20" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+    <!-- Заголовок и счётчик задач -->
+    <Grid Margin="0,0,0,16" ColumnDefinitions="*,Auto">
+      <StackPanel Spacing="4">
+        <TextBlock Text="Задачи" FontSize="26" FontWeight="Bold" />
+        <TextBlock Text="{Binding Summary}" />
+      </StackPanel>
+      <Button Grid.Column="1"
+              Content="Обновить"
+              HotKey="F5"
+              VerticalAlignment="Center"
+              Command="{Binding RefreshCommand}"
+              IsEnabled="{Binding !Busy}" />
+    </Grid>
+
+    <TextBlock Grid.Row="1"
+               Text="{Binding Error}"
+               IsVisible="{Binding HasError}"
+               Foreground="LightCoral"
+               TextWrapping="Wrap"
+               Margin="0,0,0,10" />
+
+    <!-- Добавление задачи -->
+    <TextBlock Grid.Row="2" Text="Новая задача (Enter)" Margin="0,0,0,6" />
+    <Grid Grid.Row="3" Margin="0,0,0,16" ColumnDefinitions="*,Auto">
+      <TextBox x:Name="TitleInput"
+               Height="40"
+               VerticalContentAlignment="Center"
+               Text="{Binding Title}"
+               IsReadOnly="{Binding !CanEdit}"
+               AutomationProperties.Name="Новая задача"
+               AutomationProperties.HelpText="{Binding TitleError}">
+        <TextBox.KeyBindings>
+          <KeyBinding Gesture="Enter" Command="{Binding AddCommand}" />
+        </TextBox.KeyBindings>
+      </TextBox>
+      <Button Grid.Column="1"
+              Content="Добавить"
+              Classes="accent"
+              Height="40"
+              VerticalContentAlignment="Center"
+              Margin="10,0,0,0"
+              Padding="16,0"
+              Command="{Binding AddCommand}"
+              IsEnabled="{Binding CanEdit}" />
+
+      <!-- Красная рамка и подсказка при ошибке -->
+      <Border IsVisible="{Binding HasTitleError}"
+              IsHitTestVisible="False"
+              BorderBrush="LightCoral"
+              BorderThickness="2"
+              CornerRadius="4" />
+      <Popup IsOpen="{Binding HasTitleError}"
+             PlacementTarget="{Binding #TitleInput}"
+             VerticalOffset="4"
+             IsHitTestVisible="False">
+        <Border Background="#52232E" Padding="10,6" CornerRadius="4">
+          <TextBlock Text="{Binding TitleError}"
+                     Foreground="White"
+                     MaxWidth="260"
+                     TextWrapping="Wrap" />
+        </Border>
+      </Popup>
+    </Grid>
+
+    <Grid Grid.Row="4"
+          Height="36"
+          ColumnDefinitions="36,*,145,85"
+          Background="#333B48">
+      <TextBlock Grid.Column="1" Text="Задача" VerticalAlignment="Center" />
+      <TextBlock Grid.Column="2" Text="Создана" VerticalAlignment="Center" />
+    </Grid>
+
+    <!-- Список задач -->
+    <ScrollViewer Grid.Row="5">
+      <ItemsControl ItemsSource="{Binding Rows}" IsEnabled="{Binding CanEdit}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:TaskRow">
+            <Grid ColumnDefinitions="36,*,145,85" Margin="0,6">
+              <CheckBox IsChecked="{Binding Done, Mode=OneWay}"
+                        AutomationProperties.Name="{Binding Title}"
+                        Command="{Binding #Main.DataContext.ToggleCommand}"
+                        CommandParameter="{Binding}" />
+              <TextBlock Grid.Column="1"
+                         Text="{Binding Title}"
+                         TextWrapping="Wrap"
+                         VerticalAlignment="Center"
+                         Classes.completed="{Binding Done}"
+                         Margin="0,0,8,0" />
+              <TextBlock Grid.Column="2" Text="{Binding Created}" FontSize="13" VerticalAlignment="Center" />
+              <Button Grid.Column="3"
+                      Content="Удалить"
+                      Foreground="LightCoral"
+                      Command="{Binding #Main.DataContext.DeleteCommand}"
+                      CommandParameter="{Binding}" />
+            </Grid>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </Grid>
+</Window>
