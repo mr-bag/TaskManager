@@ -81,5 +81,3 @@ TaskManager.Tests содержит два теста.
 ## Ссылки на используемые репы
 
 https://github.com/AvaloniaCommunity/awesome-avalonia
-
-https://cleanarchitecture.jasontaylor.dev/docs/getting-started/
